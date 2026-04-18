@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Dashboard | Real Time AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (to match main project) -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <span>AIGENT</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#"><i class="fa-solid fa-server"></i> System Health</a></li>
+                <li class="active"><a href="#"><i class="fa-solid fa-hands-asl-interpreting"></i> Sign Tracker</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <div>
+                    <h1>Sign Language Recognition</h1>
+                    <p class="subtitle">Real-Time ASL translation to text</p>
+                </div>
+                <div class="status-indicator">
+                    <div class="pulse-dot" id="connection-dot"></div>
+                    <span id="connection-status">Connecting...</span>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Video Feed Column -->
+                <div class="video-panel card glass-effect">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-camera"></i> Live Feed</h2>
+                        <span class="badge" id="fps-counter">0 FPS</span>
+                    </div>
+                    <div class="video-container">
+                        <img id="video-feed" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Waiting for feed...">
+                        <div class="overlay-scanline"></div>
+                        
+                        <!-- Mini Prediction Overlay -->
+                        <div class="live-pred-overlay" id="live-pred-overlay">
+                            <span class="pred-char" id="live-char">-</span>
+                            <div class="pred-progress-bar">
+                                <div class="progress-fill" id="pred-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-primary" id="btn-clear"><i class="fa-solid fa-trash"></i> Clear Text</button>
+                    </div>
+                </div>
+
+                <!-- Recognition Stats Column -->
+                <div class="stats-panel">
+                    
+                    <!-- Prediction Card -->
+                    <div class="card prediction-card glass-effect highlight-border">
+                        <h2>Top Prediction</h2>
+                        <div class="big-letter" id="big-letter">?</div>
+                        
+                        <div class="confidence-meter">
+                            <div class="conf-labels">
+                                <span>Confidence</span>
+                                <span id="conf-val">0%</span>
+                            </div>
+                            <div class="conf-bar-bg">
+                                <div class="conf-bar-fill" id="conf-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Builder -->
+                    <div class="card output-card glass-effect">
+                        <h2>Translation Output</h2>
+                        
+                        <div class="output-group">
+                            <label>Current Word / Buffer</label>
+                            <div class="word-box" id="word-box">...</div>
+                        </div>
+
+                        <div class="output-group">
+                            <label>Verified Sentence</label>
+                            <div class="sentence-box" id="sentence-box">...</div>
+                        </div>
+                    </div>
+
+                    <!-- ASL Reference -->
+                    <div class="card ref-card glass-effect">
+                        <h2>Available Gestures</h2>
+                        <div class="gesture-chips">
+                            <span>A-Z</span>
+                            <span class="chip-special">SPACE</span>
+                            <span class="chip-special">DEL</span>
+                        </div>
+                        <p class="hint">Hold a gesture to type it into the buffer. <br>See the <strong style="color:var(--accent-cyan)">Reference Chart</strong> ↘ for all hand signs.</p>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Floating ASL Reference Chart (bottom-right) -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="asl-ref-panel" class="asl-ref-panel">
+        <div class="asl-ref-header">
+            <span><i class="fa-solid fa-hand"></i> ASL Alphabet Reference</span>
+            <button id="asl-ref-close" class="asl-ref-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="asl-ref-grid" id="asl-ref-grid">
+            <!-- Letters A–Z + Space + Del generated by JS -->
+        </div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button id="asl-ref-toggle" class="asl-ref-toggle" title="Toggle ASL Reference Chart">
+        <i class="fa-solid fa-hand-peace"></i>
+        <span>ASL Guide</span>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>

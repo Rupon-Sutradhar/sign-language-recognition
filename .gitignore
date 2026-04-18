@@ -1,0 +1,19 @@
+# Virtual environments
+slr_env/
+slr_env_new/
+slr_env_py312/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Large binary / data files (comment out if you want to track these)
+# data/gesture_data.csv
+# models/sign_model.pkl
+# models/label_encoder.pkl
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
